@@ -1,0 +1,85 @@
+skill: sourcey-mcpdocs-audit
+version: "0.1.0"
+
+catalog:
+  kind: skill
+  audience: public
+  visibility: public
+  role: canonical
+
+runx:
+  mutating: false
+  idempotency:
+    key: snapshot_sha256
+  scopes:
+    - docs.read
+  policy:
+    data_classification: public_oss_api_metadata
+    network:
+      allowed: []
+      forbidden:
+        - any network access
+        - posting or publishing documents
+        - sending messages or assigning tasks
+    verifier_notes:
+      - Recomputes the documented surface from the committed MCP snapshot and the pinned-commit source enumeration, and asserts both meet the declared minimums.
+      - Verifies the server identity matches the snapshot, the commit is a pinned 40-hex sha, and the license matches the pinned manifest.
+      - Verifies provenance by machine: the publish host must equal the homepage domain the library itself declares in its pinned manifest.json.
+      - Reads only local public data; performs no network, publish, or mutation. A failed assertion is a governed stop, not a silent pass.
+  artifacts:
+    emits:
+      - sourcey_mcpdocs_audit_result
+
+harness:
+  cases:
+    - name: ai-readiness-meets-bar
+      runner: default
+      inputs:
+        server_name: ai-readiness
+        server_version: 1.1.3
+        pinned_commit: fe572745494944f55b75d58c63d5db3162572cfc
+        license: MIT
+        public_url: https://samedaydesk.com/docs/ai-readiness/
+        min_items: 20
+        min_tools: 2
+      expect:
+        status: sealed
+    - name: impossible-minimum-stops
+      runner: default
+      inputs:
+        server_name: ai-readiness
+        server_version: 1.1.3
+        pinned_commit: fe572745494944f55b75d58c63d5db3162572cfc
+        license: MIT
+        public_url: https://samedaydesk.com/docs/ai-readiness/
+        min_items: 100000
+      expect:
+        status: failure
+
+runners:
+  default:
+    default: true
+    type: cli-tool
+    command: /usr/bin/env
+    args:
+      - node
+      - run.mjs
+    scopes:
+      - docs.read
+    policy:
+      reads:
+        - committed MCP snapshot, surface enumeration, pinned manifest, and caller-supplied target metadata
+      calls: []
+      writes: []
+      disallows:
+        - network access
+        - posting or publishing documents
+        - executing caller-supplied code
+    inputs:
+      server_name: { type: string, required: true }
+      server_version: { type: string, required: true }
+      pinned_commit: { type: string, required: true }
+      license: { type: string, required: true }
+      public_url: { type: string, required: true }
+      min_items: { type: number, required: false }
+      min_tools: { type: number, required: false }

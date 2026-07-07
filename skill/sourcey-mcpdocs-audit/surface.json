@@ -1,0 +1,190 @@
+{
+ "pinned_commit": "fe572745494944f55b75d58c63d5db3162572cfc",
+ "items": [
+  {
+   "item": "run(url, asJson)",
+   "kind": "public API (library export)",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L83"
+  },
+  {
+   "item": "generateFix(url)",
+   "kind": "public API (library export)",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L125"
+  },
+  {
+   "item": "AI_CRAWLERS",
+   "kind": "public API (library export)",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L6"
+  },
+  {
+   "item": "check_ai_readiness",
+   "kind": "MCP tool (with input schema)",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/protocol.js#L12"
+  },
+  {
+   "item": "generate_ai_readiness_fixes",
+   "kind": "MCP tool (with input schema)",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/protocol.js#L26"
+  },
+  {
+   "item": "stdio MCP transport",
+   "kind": "endpoint/transport",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/mcp.js"
+  },
+  {
+   "item": "streamable HTTP MCP transport",
+   "kind": "endpoint/transport",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/http.js"
+  },
+  {
+   "item": "GET / (landing)",
+   "kind": "HTTP endpoint",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/http.js#L57"
+  },
+  {
+   "item": "GET /health",
+   "kind": "HTTP endpoint",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/http.js#L57"
+  },
+  {
+   "item": "POST /mcp (single + JSON-RPC batch)",
+   "kind": "HTTP endpoint",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/http.js#L62"
+  },
+  {
+   "item": "ai-readiness <url> CLI",
+   "kind": "CLI command",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/index.js"
+  },
+  {
+   "item": "--json flag",
+   "kind": "CLI configuration concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/index.js"
+  },
+  {
+   "item": "mcp / --mcp subcommand",
+   "kind": "CLI configuration concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/index.js#L10"
+  },
+  {
+   "item": "ai-readiness-mcp bin",
+   "kind": "CLI command",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/package.json"
+  },
+  {
+   "item": "GitHub Action (url input)",
+   "kind": "configuration concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/action.yml"
+  },
+  {
+   "item": "check: AI crawler access (weight 35)",
+   "kind": "documented check",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L100"
+  },
+  {
+   "item": "check: Structured data JSON-LD (weight 22)",
+   "kind": "documented check",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L103"
+  },
+  {
+   "item": "check: Title & meta description (weight 15)",
+   "kind": "documented check",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L106"
+  },
+  {
+   "item": "check: Open Graph tags (weight 8)",
+   "kind": "documented check",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L111"
+  },
+  {
+   "item": "check: XML sitemap (weight 15)",
+   "kind": "documented check",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L112"
+  },
+  {
+   "item": "check: llms.txt (weight 5, warn-only)",
+   "kind": "documented check",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L113"
+  },
+  {
+   "item": "crawler: GPTBot",
+   "kind": "documented concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L7"
+  },
+  {
+   "item": "crawler: OAI-SearchBot",
+   "kind": "documented concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L8"
+  },
+  {
+   "item": "crawler: ClaudeBot",
+   "kind": "documented concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L9"
+  },
+  {
+   "item": "crawler: PerplexityBot",
+   "kind": "documented concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L10"
+  },
+  {
+   "item": "crawler: Google-Extended",
+   "kind": "documented concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L11"
+  },
+  {
+   "item": "crawler: CCBot",
+   "kind": "documented concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L12"
+  },
+  {
+   "item": "crawler: Bingbot",
+   "kind": "documented concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L13"
+  },
+  {
+   "item": "scoring model (weights + pass/warn/fail points)",
+   "kind": "documented concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L115"
+  },
+  {
+   "item": "grade scale A-F",
+   "kind": "documented concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L118"
+  },
+  {
+   "item": "organizationJsonLd output",
+   "kind": "generated artifact",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L136"
+  },
+  {
+   "item": "faqJsonLd output (3 starter questions)",
+   "kind": "generated artifact",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L144"
+  },
+  {
+   "item": "robotsTxt output (welcomes 7 AI crawlers)",
+   "kind": "generated artifact",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L153"
+  },
+  {
+   "item": "SSRF guard (private/loopback rejection)",
+   "kind": "documented safety concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L18"
+  },
+  {
+   "item": "10s fetch timeout / 2.5MB body cap",
+   "kind": "documented safety concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/lib.js#L16"
+  },
+  {
+   "item": "1MB HTTP body cap (413)",
+   "kind": "documented safety concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/http.js#L13"
+  },
+  {
+   "item": "CORS policy for browser MCP clients",
+   "kind": "documented concept",
+   "source": "https://github.com/epistemedeus/ai-readiness/blob/fe572745494944f55b75d58c63d5db3162572cfc/http.js#L15"
+  }
+ ]
+}

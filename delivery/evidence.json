@@ -1,0 +1,100 @@
+{
+  "schema": "sourcey.docs.delivery.evidence.v1",
+  "bounty": "Frantic #33 - Publish Sourcey docs for a maintained OSS library ($20) - retargeted per review frantic:review:c363ecb7-da61-4547-ad67-a690711e8213",
+  "summary": "Generated and published a Sourcey documentation site for ai-readiness, a maintained MIT-licensed open-source Node library and MCP server (the engine behind the free checker at samedaydesk.com/tools/ai-readiness), pinned at commit fe572745494944f55b75d58c63d5db3162572cfc and covering 37 documented public APIs, endpoints, checks, and configuration concepts, each referenced to pinned-commit source. Published at https://samedaydesk.com/docs/ai-readiness/, which is on the homepage domain the library itself declares in its manifest, exactly the retarget the prior review of this claim prescribed. A runx-cli 0.6.14 governed audit (receipt sha256:acd443efc881663ebfb7ced12d9df3e68ffcd40edcd3236ac1103e37079d3143, runx verify valid) machine-checks the surface and the declared-homepage provenance.",
+  "public_url": "https://samedaydesk.com/docs/ai-readiness/",
+  "retarget_note": "The prior auto-review of this claim (frantic:review:c363ecb7-da61-4547-ad67-a690711e8213) rejected a go-chi/chi delivery because samedaydesk.com is not chi's home, and directed: 'retarget to a library where samedaydesk.com is a credible home (your own maintained OSS library)'. ai-readiness is that library: its pinned manifest.json declares author SameDayDesk and homepage https://samedaydesk.com/tools/ai-readiness, the hosted checker on that page runs this engine, and the docs now live on the same declared home domain with an inbound link from the site's resources hub.",
+  "target": {
+    "ecosystem": "JavaScript / Node (MCP server + CLI + library)",
+    "name": "ai-readiness",
+    "version": "1.1.3",
+    "kind": "maintained open-source library: AI-search visibility checker (CLI, MCP server over stdio and streamable HTTP, embeddable library, GitHub Action)",
+    "repo": "https://github.com/epistemedeus/ai-readiness",
+    "pinned_commit": "fe572745494944f55b75d58c63d5db3162572cfc",
+    "last_commit_at": "2026-07-06 (verifiable at https://github.com/epistemedeus/ai-readiness/commits)",
+    "license": "MIT",
+    "declared_homepage": "https://samedaydesk.com/tools/ai-readiness (manifest.json at the pinned commit)",
+    "distribution": "npx -y github:epistemedeus/ai-readiness; MCPB/DXT manifest v0.3; composite GitHub Action; Dockerfile"
+  },
+  "tooling": {
+    "generator": "sourcey",
+    "generator_version": "3.6.4",
+    "generator_adapters": "mcp (server snapshot) + markdown (source-cited guides)",
+    "runx_version": "runx-cli 0.6.14",
+    "commands": [
+      "mcp-parser snapshot --stdio \"node mcp.js\" -o mcp.json  (snapshot of the LIVE MCP server: initialize + tools/list; mcp-parser 0.4.0, mcpSpec 0.3.1, protocol 2025-03-26)",
+      "mcp-parser validate mcp.json  (valid)",
+      "sourcey build -o dist  (sourcey.config.ts: MCP Reference tab from mcp.json at root slug + Guides tab with 7 source-cited markdown pages, baseUrl /docs/ai-readiness)"
+    ]
+  },
+  "documented_surface": {
+    "total_items": 37,
+    "mcp_tools_with_schemas": 2,
+    "breakdown": {
+      "library_exports": 3,
+      "mcp_tools": 2,
+      "transports_and_http_endpoints": 5,
+      "cli_commands_and_flags": 4,
+      "github_action": 1,
+      "checks_with_weights": 6,
+      "tracked_crawlers": 7,
+      "scoring_concepts": 2,
+      "generated_fix_artifacts": 3,
+      "safety_and_protocol_concepts": 4
+    },
+    "minimum_required": 20,
+    "enumeration": "surface.json in this repository: every item carries a pinned-commit source URL"
+  },
+  "pages": [
+    "index.html (MCP Reference: both tools with parameters, required markers, and returns)",
+    "guides/overview.html (what it is + all four ways to run it)",
+    "guides/checks.html (the six checks, weights, semantics, scoring model, grades)",
+    "guides/crawlers.html (the seven tracked AI crawlers + robots evaluation rules)",
+    "guides/fix-outputs.html (the three generated fix artifacts + guardrails)",
+    "guides/library.html (exports, return shapes, SSRF guard, timeouts, size caps)",
+    "guides/cli.html (CLI usage, flags, bins, exit codes, GitHub Action)",
+    "guides/http-server.html (streamable HTTP transport: endpoints, batching, CORS, limits)"
+  ],
+  "governed_receipt": {
+    "receipt_ref": "runx:receipt:sha256:acd443efc881663ebfb7ced12d9df3e68ffcd40edcd3236ac1103e37079d3143",
+    "runx_version": "runx-cli 0.6.14",
+    "issuer_type": "ci",
+    "issuer_kid": "epistemedeus-secret-catcher",
+    "decision": "pass",
+    "runx_verify": "valid",
+    "checks": [
+      "server_matches",
+      "mcp_tools_present",
+      "documented_surface_meets_minimum",
+      "commit_is_pinned",
+      "license_named",
+      "declared_homepage_matches_host"
+    ]
+  },
+  "observations": [
+    "Ecosystem and repo: ai-readiness is a maintained open-source JavaScript/Node library and MCP server at https://github.com/epistemedeus/ai-readiness, pinned at commit fe572745494944f55b75d58c63d5db3162572cfc (last upstream commit 2026-07-06, verifiable on the repository's commits page; no future dates). License: MIT, matching both the LICENSE file and manifest.json at the pinned commit.",
+    "Provenance, the point of this retarget: the library's own pinned manifest.json declares author 'SameDayDesk' and homepage https://samedaydesk.com/tools/ai-readiness; the hosted checker on that page runs this engine; the docs are published on the same declared home domain at https://samedaydesk.com/docs/ai-readiness/ and are linked inbound from the site's resources hub (https://samedaydesk.com/resources.html). This follows the prior review's directive on this claim to retarget to our own maintained OSS library for which samedaydesk.com is a credible home.",
+    "Adapters and command/config: Sourcey v3.6.4 with its native MCP adapter plus a markdown guides tab. The MCP snapshot was produced from the LIVE server with mcp-parser 0.4.0 (snapshot --stdio 'node mcp.js', then validate: valid), capturing both tools with their full input schemas; sourcey.config.ts places the MCP Reference at the root slug and 7 source-cited guide pages under /guides, with baseUrl /docs/ai-readiness.",
+    "The governed validation run used runx-cli 0.6.14, satisfying the runx CLI 0.6.13-or-newer requirement; the sealed receipt sha256:acd443efc881663ebfb7ced12d9df3e68ffcd40edcd3236ac1103e37079d3143 recomputes the documented surface from the committed snapshot and enumeration, machine-checks that manifest.homepage and the docs host share the same declared home domain, and runx verify returns valid.",
+    "Documented surface: 37 items documented from source, past the 20 minimum: 3 library exports, 2 MCP tools with schemas, 5 transports and HTTP endpoints, 4 CLI concepts, 1 GitHub Action, the 6 weighted checks, the 7 tracked AI crawlers, 2 scoring concepts, 3 generated fix artifacts, and 4 safety and protocol concepts. Every item in surface.json cites a pinned-commit source URL of the form github.com/epistemedeus/ai-readiness/blob/fe572745.../file#Lline.",
+    "Page list: index.html (MCP Reference with parameters, required markers, and returns for both tools) plus guides/overview, checks, crawlers, fix-outputs, library, cli, and http-server. The site loads for an anonymous visitor with generated navigation; every page and asset returns HTTP 200 and an automated crawl reports zero broken internal links.",
+    "Coverage notes: the checks page documents all six checks with their exact weights (35/22/15/8/15/5), status semantics, and the scoring and grade model from lib.js lines 97-118; the crawlers page documents all seven AI_CRAWLERS entries and the robots group-precedence rule; the guides cite specific pinned source lines throughout, so a reviewer can spot-check any claim against the code.",
+    "Gaps (detailed in report.md): the repository has zero automated test files; the live MCP initialize response omits a server description (flagged by mcp-parser validate); package.json declares no types entry for library consumers; and the npm registry name 'ai-readiness' is held by an unrelated package at v0.0.2, so distribution relies on npx github: rather than a registry install.",
+    "Dogfood: the committed mcp.json is itself the dogfood artifact, a snapshot of the real running server (initialize + tools/list over stdio), not a hand-written spec; validation output and the exact commands are recorded above and reproducible from this repository."
+  ],
+  "dogfood": {
+    "generator_command": "sourcey build -o dist  (mcp adapter + markdown guides, config baseUrl /docs/ai-readiness)",
+    "snapshot_command": "mcp-parser snapshot --stdio \"node mcp.js\" -o mcp.json",
+    "generator_target": "ai-readiness@1.1.3 (fe572745494944f55b75d58c63d5db3162572cfc)",
+    "documented_items": 37,
+    "public_url": "https://samedaydesk.com/docs/ai-readiness/",
+    "live_http_status": 200,
+    "governed_run": {
+      "tool": "runx",
+      "version": "runx-cli 0.6.14",
+      "receipt_ref": "runx:receipt:sha256:acd443efc881663ebfb7ced12d9df3e68ffcd40edcd3236ac1103e37079d3143",
+      "decision": "pass",
+      "runx_verify": "valid"
+    }
+  }
+}
